@@ -24,6 +24,10 @@ public:
 private:
       //更新UI和手动创建UI的槽函数
     void setupUI();//UI界面入口
+    void updateUi();//UI更新函数
+    void appenlog(const QString&msg);
+    void praseModbusFrame(const QByteArray&frame,QTcpSocket*socket);
+    void prasePdu(const QByteArray&Pdu,QTcpSocket*socket);
 
 
     //UI控件
@@ -47,6 +51,17 @@ private:
     QMap<QTcpSocket*,QByteArray>m_buffer;//每个套接字的粘包缓冲区
     QMap<QString,QTcpSocket*>m_deviceMap;//设备注册的MAP容器
     int m_currentMode;//当前所用的模式
+
+private slots:
+    void onModeChanged(int index);
+    void onStart();
+    void onStop();
+    void onNewconnection();
+    void onSocketReadyread();
+    void onSocketDisconnected();
+    void onUdpReadread();
+    void onSend();
+    void onClearLog();
 
 };
 
